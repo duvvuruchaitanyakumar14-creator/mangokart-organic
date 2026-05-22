@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MangoKart - Fresh & Organic Mangoes</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-container">
+            <!-- Left Side: High-Resolution Logo Image -->
+            <div class="logo-area">
+                <a href="index.html"><img src="assets/logo.jpg" alt="MangoKart Logo" class="logo-image" id="logo"></a>
+            </div>
+
+            <!-- Center: Navigation Links (Desktop) -->
+            <nav class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="varieties.html" class="nav-link">Our Varieties</a>
+                <a href="#about" class="nav-link">About Us</a>
+            </nav>
+
+            <!-- Right Side: Cart Trigger & Mobile Menu Button -->
+            <div class="header-right">
+                <div class="cart-trigger" id="cartTrigger" onclick="toggleCartDrawer(true)">
+                    <i class="fa-solid fa-leaf basket-icon"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu(true)">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="toggleMobileMenu(false)"></div>
+    <div class="mobile-menu-drawer" id="mobileMenuDrawer">
+        <div class="mobile-menu-header">
+            <img src="assets/logo.jpg" alt="MangoKart Logo" class="mobile-menu-logo">
+            <button class="close-mobile-menu-btn" onclick="toggleMobileMenu(false)">&times;</button>
+        </div>
+        <nav class="mobile-nav-links">
+            <a href="#home" class="mobile-nav-link" onclick="toggleMobileMenu(false)">Home</a>
+            <a href="varieties.html" class="mobile-nav-link" onclick="toggleMobileMenu(false)">Our Varieties</a>
+            <a href="#about" class="mobile-nav-link" onclick="toggleMobileMenu(false)">About Us</a>
+        </nav>
+        <div class="mobile-menu-footer">
+            <p><i class="fa-solid fa-phone"></i> +91 9052050002</p>
+            <p><i class="fa-solid fa-envelope"></i> orimpatijaswanth@gmail.com</p>
+            <p><i class="fa-solid fa-location-dot"></i> Hyderabad City Only</p>
+        </div>
+    </div>
+
+    <!-- Hero Banner Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="badge"><i class="fa-solid fa-leaf"></i> 100% Organic</span>
+            <h1 class="hero-title">Fresh From Farms <br>To Home</h1>
+            <p class="hero-subtitle">Premium Quality. Naturally Delicious. Freshly plucked mangoes harvested with love and delivered directly to your doorstep.</p>
+            <a href="varieties.html" class="btn btn-primary">Browse Varieties <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- Info Bar / Features Section -->
+    <div class="features-wrapper">
+        <section class="features-bar">
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div class="feature-text">
+                    <h3>Location</h3>
+                    <p>Hyderabad</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-wallet"></i></div>
+                <div class="feature-text">
+                    <h3>Payment</h3>
+                    <p>Pay after delivery</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-truck-ramp-box"></i></div>
+                <div class="feature-text">
+                    <h3>Freshly Packed</h3>
+                    <p>Safe Delivery</p>
+                </div>
+            </div>
+            <div class="feature-item clickable" onclick="toggleWhyChooseUs()">
+                <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <div class="feature-text">
+                    <h3>Why Choose Us? <i class="fa-solid fa-chevron-down dropdown-arrow" id="trustDropdownArrow"></i></h3>
+                    <p>Our Trust Promise</p>
+                </div>
+            </div>
+        </section>
+        
+        <div class="features-dropdown" id="whyChooseUsDropdown">
+            <div class="features-dropdown-inner">
+                <div class="dropdown-grid">
+                    <div class="dropdown-item">
+                        <div class="item-header">
+                            <span class="item-emoji">🌿</span>
+                            <h4>Naturally Ripened</h4>
+                        </div>
+                        <p>No harmful chemicals used. Safely ripened using approved methods.</p>
+                    </div>
+                    <div class="dropdown-item">
+                        <div class="item-header">
+                            <span class="item-emoji">📍</span>
+                            <h4>From Nuziveedu Orchards</h4>
+                        </div>
+                        <p>Premium mangoes handpicked from famous orchards of Andhra Pradesh.</p>
+                    </div>
+                    <div class="dropdown-item">
+                        <div class="item-header">
+                            <span class="item-emoji">✅</span>
+                            <h4>FSSAI Safe Process</h4>
+                        </div>
+                        <p>Ripened using FSSAI-approved ethylene ripening process.</p>
+                    </div>
+                    <div class="dropdown-item">
+                        <div class="item-header">
+                            <span class="item-emoji">🚚</span>
+                            <h4>Fresh Hyderabad Delivery</h4>
+                        </div>
+                        <p>Freshly packed and delivered to your doorstep.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- About Us Section -->
+    <section class="about-section" id="about">
+        <div class="about-container">
+            <div class="about-text">
+                <span class="about-badge"><i class="fa-solid fa-leaf"></i> Naturally Grown</span>
+                <h2>Sourced from Nuziveedu Orchards</h2>
+                <p class="about-lead">Our mangoes are grown in the famous orchards of <strong>Nuziveedu, Andhra Pradesh</strong>, a region world-renowned for its rich agricultural heritage and producing the sweetest, most aromatic mangoes.</p>
+                
+                <div class="about-features">
+                    <div class="about-feat-item">
+                        <div class="feat-icon"><i class="fa-solid fa-shield-virus"></i></div>
+                        <div class="feat-info">
+                            <h4>No Insecticides or Pesticides</h4>
+                            <p>We cultivate our fruit completely naturally. Zero chemical sprays, pure organic farming, harvested at peak maturity without artificial ripening.</p>
+                        </div>
+                    </div>
+                    <div class="about-feat-item">
+                        <div class="feat-icon"><i class="fa-solid fa-truck-ramp-box"></i></div>
+                        <div class="feat-info">
+                            <h4>Delivering Exclusively to Hyderabad</h4>
+                            <p>To ensure that you get the freshest, juiciest mangoes within hours of harvest, our delivery services are limited exclusively within Hyderabad city.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-box">
+                    <h3>Have any queries? Feel free to connect!</h3>
+                    <div class="contact-methods">
+                        <a href="javascript:void(0)" onclick="contactViaWhatsApp('Hi MangoKart! I have a query about your organic mangoes.')" class="contact-method-item">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <div>
+                                <span>Call / WhatsApp</span>
+                                <strong>9052050002</strong>
+                            </div>
+                        </a>
+                        <a href="mailto:orimpatijaswanth@gmail.com" class="contact-method-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <span>Email Us</span>
+                                <strong>orimpatijaswanth@gmail.com</strong>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="about-image-container">
+                <img src="assets/nuziveedu_orchard.jpg" alt="Nuziveedu Mango Orchard" class="about-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Promo / Call-To-Action Banner -->
+    <section class="promo-section" id="promo">
+        <div class="promo-banner">
+            <div class="promo-text">
+                <h2>Taste the Real Mango This Summer! 💛</h2>
+                <p>100% Natural • No Chemicals • Handpicked with Care</p>
+                <div class="whatsapp-badge" style="cursor: pointer;" onclick="contactViaWhatsApp('Hi MangoKart! I want to order organic mangoes.')">
+                    <i class="fa-brands fa-whatsapp"></i> Order Direct: +91 9052050002
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Copyright -->
+    <footer class="footer">
+        <p>&copy; 2026 MangoKart. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Shopping Cart Drawer (Right Slide-out Sidebar) -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCartDrawer(false)"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h2>Your Shopping Cart <i class="fa-solid fa-leaf"></i></h2>
+            <button class="close-cart-btn" onclick="toggleCartDrawer(false)">&times;</button>
+        </div>
+
+        <!-- Dynamic cart items container -->
+        <div class="cart-items-container" id="cartItemsContainer">
+            <div class="empty-cart-message">
+                <i class="fa-solid fa-leaf empty-icon"></i>
+                <p>Your cart is empty. Add some delicious mangoes!</p>
+            </div>
+        </div>
+
+        <div class="cart-summary" id="cartSummarySection">
+            <div class="cart-delivery-highlight">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>*Delivering exclusively within Hyderabad city only</span>
+            </div>
+            <div class="summary-line">
+                <span>Total Quantity</span>
+                <span id="summaryTotalItems">0 kg</span>
+            </div>
+            <div class="summary-line">
+                <span>Applied Price</span>
+                <span id="summaryAppliedRate">₹160 / kg</span>
+            </div>
+            <div class="summary-line total">
+                <span>Final Total</span>
+                <span id="summaryTotalAmount">₹0</span>
+            </div>
+            <div class="cart-care-reminder" onclick="openCareGuideModal()">
+                <i class="fa-solid fa-circle-info info-icon"></i>
+                <div class="reminder-text">
+                    <span>Mangoes may arrive semi-ripened.</span>
+                    <span class="reminder-link">View Mango Care Guide &rarr;</span>
+                </div>
+            </div>
+            <button class="btn btn-order-now" id="btnOrderNow" onclick="openCheckoutModal()">Order Now <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal (Customer Details Form) -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-content">
+            <button class="close-modal-btn" onclick="closeCheckoutModal()">&times;</button>
+            <div class="modal-header">
+                <h2>Delivery Details</h2>
+                <p>Please enter your information to complete the order via WhatsApp.</p>
+                <div class="modal-delivery-alert" style="margin-top: 8px; font-size: 0.85rem; font-weight: 700; color: var(--accent-orange); display: flex; align-items: center; gap: 6px;">
+                    <i class="fa-solid fa-circle-info"></i> Delivering exclusively within Hyderabad city
+                </div>
+            </div>
+            
+            <form id="checkoutForm" onsubmit="handleCheckoutSubmit(event)">
+                <div class="form-group">
+                    <label for="fullName"><i class="fa-solid fa-user"></i> Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="phoneNumber"><i class="fa-solid fa-phone"></i> Phone Number</label>
+                    <input type="tel" id="phoneNumber" placeholder="Enter your mobile number" required>
+                </div>
+                <div class="form-group">
+                    <label for="address"><i class="fa-solid fa-location-dot"></i> Delivery Address</label>
+                    <textarea id="address" rows="3" placeholder="Enter your complete address details" required></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-submit-order">
+                    <i class="fa-brands fa-whatsapp"></i> Confirm & Order on WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Feedback Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content success-content">
+            <div class="success-icon-container">
+                <i class="fa-solid fa-leaf leaf-success-icon"></i>
+            </div>
+            <h2>✅ Order Received!</h2>
+            <p class="success-message">Owner will contact you through WhatsApp.</p>
+            
+            <div class="order-summary-box" id="successOrderSummary">
+                <!-- Short order summary generated dynamically -->
+            </div>
+
+            <button class="btn btn-view-care-guide" onclick="openCareGuideModal()">🥭 View Mango Care Guide</button>
+            <button class="btn btn-close-success" onclick="closeSuccessModal()">Shop More 🥭</button>
+        </div>
+    </div>
+
+    <!-- Mango Care Guide Lightbox Modal -->
+    <div class="modal-overlay" id="careGuideModal" onclick="closeCareGuideModal(event)">
+        <div class="modal-content care-guide-content">
+            <button class="close-modal-btn" onclick="closeCareGuideModal()">&times;</button>
+            <div class="care-guide-header">
+                <h2>🥭 Mango Care Guide</h2>
+                <p>Ripening & Care Instructions</p>
+            </div>
+            <div class="care-guide-img-container">
+                <img src="assets/mango_care_guide.jpg" alt="Mango Care Guide" class="care-guide-img">
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Cart Badge for Mobile Quick-Access -->
+    <div class="floating-cart" id="floatingCart" onclick="toggleCartDrawer(true)">
+        <i class="fa-solid fa-leaf"></i>
+        <span class="floating-cart-count" id="floatingCartCount">0</span>
+    </div>
+
+    <!-- Main JavaScript File -->
+    <script src="app.js"></script>
+</body>
+</html>

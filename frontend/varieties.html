@@ -1,0 +1,364 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>MangoKart - Premium Varieties</title>
+        <!-- Google Fonts for premium typography -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <!-- FontAwesome for icons -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <!-- Main Stylesheet -->
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-container">
+                <!-- Left Side: High-Resolution Logo Image -->
+                <div class="logo-area">
+                    <a href="index.html"><img src="assets/logo.jpg" alt="MangoKart Logo" class="logo-image" id="logo"></a>
+                </div>
+
+                <!-- Center: Navigation Links (Desktop) -->
+                <nav class="nav-links">
+                    <a href="index.html#home" class="nav-link">Home</a>
+                    <a href="varieties.html" class="nav-link active">Our Varieties</a>
+                    <a href="index.html#about" class="nav-link">About Us</a>
+                </nav>
+
+                <!-- Right Side: Cart Trigger & Mobile Menu Button -->
+                <div class="header-right">
+                    <div class="cart-trigger" id="cartTrigger" onclick="toggleCartDrawer(true)">
+                        <i class="fa-solid fa-leaf basket-icon"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu(true)">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Mobile Navigation Drawer -->
+        <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="toggleMobileMenu(false)"></div>
+        <div class="mobile-menu-drawer" id="mobileMenuDrawer">
+            <div class="mobile-menu-header">
+                <img src="assets/logo.jpg" alt="MangoKart Logo" class="mobile-menu-logo">
+                <button class="close-mobile-menu-btn" onclick="toggleMobileMenu(false)">&times;</button>
+            </div>
+            <nav class="mobile-nav-links">
+                <a href="index.html#home" class="mobile-nav-link" onclick="toggleMobileMenu(false)">Home</a>
+                <a href="varieties.html" class="mobile-nav-link active" onclick="toggleMobileMenu(false)">Our Varieties</a>
+                <a href="index.html#about" class="mobile-nav-link" onclick="toggleMobileMenu(false)">About Us</a>
+            </nav>
+            <div class="mobile-menu-footer">
+                <p><i class="fa-solid fa-phone"></i> +91 9052050002</p>
+                <p><i class="fa-solid fa-envelope"></i> orimpatijaswanth@gmail.com</p>
+                <p><i class="fa-solid fa-location-dot"></i> Hyderabad City Only</p>
+            </div>
+        </div>
+
+        <!-- Spacer for fixed header -->
+        <div class="header-spacer"></div>
+
+        <!-- Premium Varieties Section -->
+        <section class="varieties-section" id="varieties">
+            <div class="section-header">
+                <span class="section-tag"><i class="fa-solid fa-leaf"></i> Direct From Orchards</span>
+                <h2 class="section-title">Our Premium Varieties</h2>
+                <div class="divider-mango">🥭</div>
+                <p class="section-subtitle"><i class="fa-solid fa-leaf leaf-left"></i> Handpicked from Nuziveedu Orchards <i class="fa-solid fa-leaf leaf-right"></i></p>
+            </div>
+
+            <!-- Grid layout for product cards -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Product Card 1: Banganapalli -->
+                <div class="product-card" id="card-banganapalli">
+                    <div class="product-image-container">
+                        <span class="card-organic-badge"><i class="fa-solid fa-leaf"></i> 100% Organic</span>
+                        <img src="assets/banganapalli.jpg" alt="Banganapalli Mango" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <p class="product-desc">Sweet • Fiberless • Royal variety</p>
+                        <div class="pricing-dropdown">
+                            <button class="pricing-dropdown-trigger" onclick="togglePricingDropdown('banganapalli')">
+                                <span>✨ Best Value Pricing</span> <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                            </button>
+                            <div class="pricing-dropdown-content">
+                                <div class="pricing-dropdown-inner">
+                                    <div class="bulk-pricing-grid">
+                                        <div class="bulk-pricing-row"><span>1–2 kg</span><span class="price-arrow">→</span><span class="price-val">₹160/kg</span></div>
+                                        <div class="bulk-pricing-row"><span>3–4 kg</span><span class="price-arrow">→</span><span class="price-val">₹150/kg</span></div>
+                                        <div class="bulk-pricing-row"><span>5–9 kg</span><span class="price-arrow">→</span><span class="price-val">₹140/kg</span></div>
+                                        <div class="bulk-pricing-row"><span>10+ kg</span><span class="price-arrow">→</span><span class="price-val">₹135/kg</span></div>
+                                    </div>
+                                    <div class="pricing-note">
+                                        <i class="fa-solid fa-circle-info"></i>
+                                        <span>*Price applied on total cart quantity.<br>Example: 2kg + 2kg = 4kg → ₹150/kg</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="quantity-controller">
+                            <button class="qty-btn minus" onclick="changeQty('banganapalli', -1)">-</button>
+                            <input type="text" id="qty-banganapalli" class="qty-input" value="1 kg" onchange="validateQty(this)">
+                            <button class="qty-btn plus" onclick="changeQty('banganapalli', 1)">+</button>
+                        </div>
+
+                        <button class="btn btn-add-cart" id="btn-add-banganapalli" onclick="addToCart('banganapalli', 'Banganapalli', 160)">
+                            <span>Add to Cart</span> <i class="fa-solid fa-leaf"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 2: Cheruku Rasam -->
+                <div class="product-card" id="card-cheruku-rasam">
+                    <div class="product-image-container">
+                        <span class="card-organic-badge"><i class="fa-solid fa-leaf"></i> 100% Organic</span>
+                        <img src="assets/cheruku_rasam.jpg" alt="Cheruku Rasam Mango" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <p class="product-desc">Extra juicy • Naturally sweet • Farm favorite</p>
+                        <div class="pricing-dropdown">
+                            <button class="pricing-dropdown-trigger" onclick="togglePricingDropdown('cheruku-rasam')">
+                                <span>✨ Best Value Pricing</span> <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                            </button>
+                            <div class="pricing-dropdown-content">
+                                <div class="pricing-dropdown-inner">
+                                    <div class="bulk-pricing-grid">
+                                        <div class="bulk-pricing-row"><span>1–2 kg</span><span class="price-arrow">→</span><span class="price-val">₹160/kg</span></div>
+                                        <div class="bulk-pricing-row"><span>3–4 kg</span><span class="price-arrow">→</span><span class="price-val">₹150/kg</span></div>
+                                        <div class="bulk-pricing-row"><span>5–9 kg</span><span class="price-arrow">→</span><span class="price-val">₹140/kg</span></div>
+                                        <div class="bulk-pricing-row"><span>10+ kg</span><span class="price-arrow">→</span><span class="price-val">₹135/kg</span></div>
+                                    </div>
+                                    <div class="pricing-note">
+                                        <i class="fa-solid fa-circle-info"></i>
+                                        <span>*Price applied on total cart quantity.<br>Example: 2kg + 2kg = 4kg → ₹150/kg</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="quantity-controller">
+                            <button class="qty-btn minus" onclick="changeQty('cheruku-rasam', -1)">-</button>
+                            <input type="text" id="qty-cheruku-rasam" class="qty-input" value="1 kg" onchange="validateQty(this)">
+                            <button class="qty-btn plus" onclick="changeQty('cheruku-rasam', 1)">+</button>
+                        </div>
+
+                        <button class="btn btn-add-cart" id="btn-add-cheruku-rasam" onclick="addToCart('cheruku-rasam', 'Cheruku Rasam', 160)">
+                            <span>Add to Cart</span> <i class="fa-solid fa-leaf"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 3: Pedda Rasam -->
+                <div class="product-card" id="card-pedda-rasam">
+                    <div class="product-image-container">
+                        <span class="card-organic-badge"><i class="fa-solid fa-leaf"></i> 100% Organic</span>
+                        <img src="assets/pedda_rasam.jpg" alt="Pedda Rasam Mango" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <p class="product-desc">Rich aroma • Juicy pulp • Summer special</p>
+                        <div class="pricing-dropdown">
+                            <button class="pricing-dropdown-trigger" onclick="togglePricingDropdown('pedda-rasam')">
+                                <span>✨ Best Value Pricing</span> <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                            </button>
+                            <div class="pricing-dropdown-content">
+                                <div class="pricing-dropdown-inner">
+                                    <div class="bulk-pricing-grid">
+                                        <div class="bulk-pricing-row"><span>1–2 kg</span><span class="price-arrow">→</span><span class="price-val">₹160/kg</span></div>
+                                        <div class="bulk-pricing-row"><span>3–4 kg</span><span class="price-arrow">→</span><span class="price-val">₹150/kg</span></div>
+                                        <div class="bulk-pricing-row"><span>5–9 kg</span><span class="price-arrow">→</span><span class="price-val">₹140/kg</span></div>
+                                        <div class="bulk-pricing-row"><span>10+ kg</span><span class="price-arrow">→</span><span class="price-val">₹135/kg</span></div>
+                                    </div>
+                                    <div class="pricing-note">
+                                        <i class="fa-solid fa-circle-info"></i>
+                                        <span>*Price applied on total cart quantity.<br>Example: 2kg + 2kg = 4kg → ₹150/kg</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="quantity-controller">
+                            <button class="qty-btn minus" onclick="changeQty('pedda-rasam', -1)">-</button>
+                            <input type="text" id="qty-pedda-rasam" class="qty-input" value="1 kg" onchange="validateQty(this)">
+                            <button class="qty-btn plus" onclick="changeQty('pedda-rasam', 1)">+</button>
+                        </div>
+
+                        <button class="btn btn-add-cart" id="btn-add-pedda-rasam" onclick="addToCart('pedda-rasam', 'Pedda Rasam', 160)">
+                            <span>Add to Cart</span> <i class="fa-solid fa-leaf"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 4: Chinna Rasam -->
+                <div class="product-card" id="card-chinna-rasam">
+                    <div class="product-image-container">
+                        <span class="card-organic-badge"><i class="fa-solid fa-leaf"></i> 100% Organic</span>
+                        <img src="assets/chinna_rasam.jpg" alt="Chinna Rasam Mango" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <p class="product-desc">Traditional taste • Sweet flavor • Local favorite</p>
+                        <div class="pricing-dropdown">
+                            <button class="pricing-dropdown-trigger" onclick="togglePricingDropdown('chinna-rasam')">
+                                <span>✨ Best Value Pricing</span> <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                            </button>
+                            <div class="pricing-dropdown-content">
+                                <div class="pricing-dropdown-inner">
+                                    <div class="bulk-pricing-grid">
+                                        <div class="bulk-pricing-row"><span>1–2 kg</span><span class="price-arrow">→</span><span class="price-val">₹160/kg</span></div>
+                                        <div class="bulk-pricing-row"><span>3–4 kg</span><span class="price-arrow">→</span><span class="price-val">₹150/kg</span></div>
+                                        <div class="bulk-pricing-row"><span>5–9 kg</span><span class="price-arrow">→</span><span class="price-val">₹140/kg</span></div>
+                                        <div class="bulk-pricing-row"><span>10+ kg</span><span class="price-arrow">→</span><span class="price-val">₹135/kg</span></div>
+                                    </div>
+                                    <div class="pricing-note">
+                                        <i class="fa-solid fa-circle-info"></i>
+                                        <span>*Price applied on total cart quantity.<br>Example: 2kg + 2kg = 4kg → ₹150/kg</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="quantity-controller">
+                            <button class="qty-btn minus" onclick="changeQty('chinna-rasam', -1)">-</button>
+                            <input type="text" id="qty-chinna-rasam" class="qty-input" value="1 kg" onchange="validateQty(this)">
+                            <button class="qty-btn plus" onclick="changeQty('chinna-rasam', 1)">+</button>
+                        </div>
+
+                        <button class="btn btn-add-cart" id="btn-add-chinna-rasam" onclick="addToCart('chinna-rasam', 'Chinna Rasam', 160)">
+                            <span>Add to Cart</span> <i class="fa-solid fa-leaf"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer Copyright -->
+        <footer class="footer">
+            <p>&copy; 2026 MangoKart. All Rights Reserved.</p>
+        </footer>
+
+        <!-- Shopping Cart Drawer (Right Slide-out Sidebar) -->
+        <div class="cart-overlay" id="cartOverlay" onclick="toggleCartDrawer(false)"></div>
+        <div class="cart-drawer" id="cartDrawer">
+            <div class="cart-header">
+                <h2>Your Shopping Cart <i class="fa-solid fa-leaf"></i></h2>
+                <button class="close-cart-btn" onclick="toggleCartDrawer(false)">&times;</button>
+            </div>
+
+            <!-- Dynamic cart items container -->
+            <div class="cart-items-container" id="cartItemsContainer">
+                <div class="empty-cart-message">
+                    <i class="fa-solid fa-leaf empty-icon"></i>
+                    <p>Your cart is empty. Add some delicious mangoes!</p>
+                </div>
+            </div>
+
+            <div class="cart-summary" id="cartSummarySection">
+                <div class="cart-delivery-highlight">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>*Delivering exclusively within Hyderabad city only</span>
+                </div>
+                <div class="summary-line">
+                    <span>Total Quantity</span>
+                    <span id="summaryTotalItems">0 kg</span>
+                </div>
+                <div class="summary-line">
+                    <span>Applied Price</span>
+                    <span id="summaryAppliedRate">₹160 / kg</span>
+                </div>
+                <div class="summary-line total">
+                    <span>Final Total</span>
+                    <span id="summaryTotalAmount">₹0</span>
+                </div>
+                <div class="cart-care-reminder" onclick="openCareGuideModal()">
+                    <i class="fa-solid fa-circle-info info-icon"></i>
+                    <div class="reminder-text">
+                        <span>Mangoes may arrive semi-ripened.</span>
+                        <span class="reminder-link">View Mango Care Guide &rarr;</span>
+                    </div>
+                </div>
+                <button class="btn btn-order-now" id="btnOrderNow" onclick="openCheckoutModal()">Order Now <i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Checkout Modal (Customer Details Form) -->
+        <div class="modal-overlay" id="checkoutModal">
+            <div class="modal-content">
+                <button class="close-modal-btn" onclick="closeCheckoutModal()">&times;</button>
+                <div class="modal-header">
+                    <h2>Delivery Details</h2>
+                    <p>Please enter your information to complete the order via WhatsApp.</p>
+                    <div class="modal-delivery-alert" style="margin-top: 8px; font-size: 0.85rem; font-weight: 700; color: var(--accent-orange); display: flex; align-items: center; gap: 6px;">
+                        <i class="fa-solid fa-circle-info"></i> Delivering exclusively within Hyderabad city
+                    </div>
+                </div>
+                
+                <form id="checkoutForm" onsubmit="handleCheckoutSubmit(event)">
+                    <div class="form-group">
+                        <label for="fullName"><i class="fa-solid fa-user"></i> Full Name</label>
+                        <input type="text" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phoneNumber"><i class="fa-solid fa-phone"></i> Phone Number</label>
+                        <input type="tel" id="phoneNumber" placeholder="Enter your mobile number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address"><i class="fa-solid fa-location-dot"></i> Delivery Address</label>
+                        <textarea id="address" rows="3" placeholder="Enter your complete address details" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-submit-order">
+                        <i class="fa-brands fa-whatsapp"></i> Confirm & Order on WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Success Feedback Modal -->
+        <div class="modal-overlay" id="successModal">
+            <div class="modal-content success-content">
+                <div class="success-icon-container">
+                    <i class="fa-solid fa-leaf leaf-success-icon"></i>
+                </div>
+                <h2>✅ Order Received!</h2>
+                <p class="success-message">Owner will contact you through WhatsApp.</p>
+                
+                <div class="order-summary-box" id="successOrderSummary">
+                    <!-- Short order summary generated dynamically -->
+                </div>
+
+                <button class="btn btn-view-care-guide" onclick="openCareGuideModal()">🥭 View Mango Care Guide</button>
+                <button class="btn btn-close-success" onclick="closeSuccessModal()">Shop More 🥭</button>
+            </div>
+        </div>
+
+        <!-- Mango Care Guide Lightbox Modal -->
+        <div class="modal-overlay" id="careGuideModal" onclick="closeCareGuideModal(event)">
+            <div class="modal-content care-guide-content">
+                <button class="close-modal-btn" onclick="closeCareGuideModal()">&times;</button>
+                <div class="care-guide-header">
+                    <h2>🥭 Mango Care Guide</h2>
+                    <p>Ripening & Care Instructions</p>
+                </div>
+                <div class="care-guide-img-container">
+                    <img src="assets/mango_care_guide.jpg" alt="Mango Care Guide" class="care-guide-img">
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Cart Badge for Mobile Quick-Access -->
+        <div class="floating-cart" id="floatingCart" onclick="toggleCartDrawer(true)">
+            <i class="fa-solid fa-leaf"></i>
+            <span class="floating-cart-count" id="floatingCartCount">0</span>
+        </div>
+
+        <!-- Main JavaScript File -->
+        <script src="app.js"></script>
+    </body>
+    </html>
